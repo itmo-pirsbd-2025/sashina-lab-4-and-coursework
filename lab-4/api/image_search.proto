@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "ru.spb.itmo.pirsbd.asashina.image.search";
+option java_outer_classname = "ImageSearchProto";
+
+service ImageSearchService {
+  rpc SearchByImage (SearchRequest) returns (SearchResponse) {}
+  rpc UploadProduct (UploadProductRequest) returns (UploadProductResponse) {}
+}
+
+message SearchRequest {
+  bytes image_data = 1;
+  int32 max_results = 2;
+}
+
+message SearchResponse {
+  repeated Product products = 1;
+  float search_time_ms = 2;
+}
+
+message Product {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  float price = 4;
+  double similarity_score = 5;
+}
+
+message UploadProductRequest {
+  bytes image_data = 1;
+  string name = 2;
+  string description = 3;
+  float price = 4;
+}
+
+message UploadProductResponse {
+  string id = 1;
+}
