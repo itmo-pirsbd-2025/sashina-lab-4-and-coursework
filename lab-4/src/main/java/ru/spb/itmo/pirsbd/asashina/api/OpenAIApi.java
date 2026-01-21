@@ -1,14 +1,17 @@
 package ru.spb.itmo.pirsbd.asashina.api;
 
 import com.openai.client.OpenAIClient;
-import com.openai.client.okhttp.OpenAIOkHttpClient;
 import com.openai.models.embeddings.EmbeddingCreateParams;
 
 public class OpenAIApi {
 
-    private static final String MODEL_NAME = "text-embedding-3-large";
+    protected static final String MODEL_NAME = "text-embedding-3-large";
 
-    private final OpenAIClient openAIClient = OpenAIOkHttpClient.fromEnv();
+    private final OpenAIClient openAIClient;
+
+    public OpenAIApi(OpenAIClient openAIClient) {
+        this.openAIClient = openAIClient;
+    }
 
     public double[] getEmbedding(byte[] imageBytes) {
         var params = EmbeddingCreateParams.builder()

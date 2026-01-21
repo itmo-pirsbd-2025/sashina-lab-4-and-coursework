@@ -49,10 +49,10 @@ public class ProductStorage {
 
     private static Product fromDataToProduct(ProductData productData, double similarity) {
         return Product.newBuilder()
-                .setId(productData.getId())
-                .setName(productData.getName())
-                .setDescription(productData.getDescription())
-                .setPrice(productData.getPrice())
+                .setId(productData.id())
+                .setName(productData.name())
+                .setDescription(productData.description())
+                .setPrice(productData.price())
                 .setSimilarityScore(similarity)
                 .build();
     }
